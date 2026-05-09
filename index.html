@@ -1,0 +1,550 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>MJ Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#050816;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+body::before{
+    content:"";
+    position:fixed;
+    width:700px;
+    height:700px;
+    background:radial-gradient(circle,#6d3cff33,#00bfff11,transparent);
+    top:-200px;
+    right:-100px;
+    z-index:-1;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:600px;
+    height:600px;
+    background:radial-gradient(circle,#00bfff22,#6d3cff11,transparent);
+    bottom:-200px;
+    left:-100px;
+    z-index:-1;
+}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    padding:25px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    background:#050816cc;
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+.logo{
+    font-size:40px;
+    font-weight:bold;
+    background:linear-gradient(to right,#00c6ff,#a855f7);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+nav ul{
+    display:flex;
+    gap:35px;
+    list-style:none;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-size:17px;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:#00c6ff;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:100px 8%;
+    gap:70px;
+    flex-wrap:wrap;
+}
+
+.hero-text{
+    flex:1;
+    min-width:320px;
+}
+
+.hero-text h3{
+    letter-spacing:6px;
+    color:#9ca3af;
+    margin-bottom:15px;
+}
+
+.hero-text h1{
+    font-size:120px;
+    line-height:1;
+    background:linear-gradient(to right,#00c6ff,#9f5cff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-text h2{
+    margin-top:20px;
+    font-size:45px;
+    line-height:1.3;
+}
+
+.hero-text span{
+    color:#00c6ff;
+}
+
+.hero-text p{
+    margin-top:25px;
+    color:#cbd5e1;
+    font-size:19px;
+    line-height:1.8;
+    max-width:600px;
+}
+
+.btns{
+    margin-top:40px;
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:16px 35px;
+    border-radius:14px;
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn1{
+    background:linear-gradient(to right,#00c6ff,#7b2ff7);
+}
+
+.btn2{
+    border:2px solid #00c6ff;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 30px #00c6ff66;
+}
+
+/* CARD */
+
+.hero-card{
+    width:430px;
+    background:linear-gradient(145deg,#0d1329,#0b1020);
+    border:1px solid #223;
+    border-radius:30px;
+    padding:40px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 0 40px #000;
+}
+
+.hero-card::before{
+    content:"";
+    position:absolute;
+    width:250px;
+    height:250px;
+    background:linear-gradient(#00c6ff,#7b2ff7);
+    border-radius:50%;
+    filter:blur(90px);
+    top:-120px;
+    right:-120px;
+    opacity:.4;
+}
+
+.card-logo{
+    font-size:95px;
+    font-weight:bold;
+    background:linear-gradient(to right,#00c6ff,#9f5cff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-card h2{
+    margin-top:10px;
+    font-size:35px;
+}
+
+.hero-card p{
+    margin-top:20px;
+    color:#cbd5e1;
+    line-height:1.8;
+}
+
+.skills{
+    margin-top:35px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.skill{
+    background:#11182d;
+    border:1px solid #1f2b4b;
+    padding:18px;
+    border-radius:18px;
+    text-align:center;
+    transition:.3s;
+}
+
+.skill:hover{
+    transform:translateY(-6px);
+    border-color:#00c6ff;
+}
+
+.skill h4{
+    margin-top:10px;
+}
+
+/* PROJECTS */
+
+.projects{
+    padding:100px 8%;
+}
+
+.title{
+    text-align:center;
+    font-size:55px;
+    margin-bottom:70px;
+}
+
+.title span{
+    background:linear-gradient(to right,#00c6ff,#9f5cff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.project-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:35px;
+}
+
+.project{
+    background:#0d1329;
+    border-radius:25px;
+    overflow:hidden;
+    border:1px solid #1b2746;
+    transition:.4s;
+}
+
+.project:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 30px #00c6ff22;
+}
+
+.project img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+}
+
+.project-content{
+    padding:25px;
+}
+
+.project-content h3{
+    font-size:28px;
+}
+
+.project-content p{
+    margin-top:15px;
+    color:#cbd5e1;
+    line-height:1.7;
+}
+
+.project-content a{
+    display:inline-block;
+    margin-top:25px;
+    text-decoration:none;
+    color:#00c6ff;
+    font-weight:bold;
+}
+
+/* CONTACT */
+
+.contact{
+    padding:100px 8%;
+}
+
+.contact-box{
+    background:linear-gradient(145deg,#0d1329,#09111f);
+    border:1px solid #1d2b4d;
+    border-radius:30px;
+    padding:60px;
+    display:flex;
+    justify-content:space-between;
+    gap:50px;
+    flex-wrap:wrap;
+}
+
+.contact h2{
+    font-size:45px;
+}
+
+.contact p{
+    margin-top:20px;
+    color:#cbd5e1;
+    line-height:1.8;
+}
+
+.contact-info{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    font-size:20px;
+}
+
+footer{
+    text-align:center;
+    padding:40px;
+    color:#94a3b8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.hero-text h1{
+    font-size:80px;
+}
+
+.hero-text h2{
+    font-size:34px;
+}
+
+.hero-card{
+    width:100%;
+}
+
+.title{
+    font-size:40px;
+}
+
+.contact-box{
+    padding:35px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+
+<nav>
+
+<div class="logo">MJ</div>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">Projects</a></li>
+<li><a href="#">About</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-text">
+
+<h3>I BUILD</h3>
+
+<h1>MJ</h1>
+
+<h2>WEB DESIGNER & <span>FRONT-END DEVELOPER</span></h2>
+
+<p>
+I design and build modern, responsive and beautiful websites
+with amazing UI/UX experiences using HTML, CSS and JavaScript.
+</p>
+
+<div class="btns">
+<a href="#" class="btn btn1">Hire Me</a>
+<a href="#" class="btn btn2">View Work</a>
+</div>
+
+</div>
+
+<div class="hero-card">
+
+<div class="card-logo">MJ</div>
+
+<h2>Creative Developer</h2>
+
+<p>
+Modern design, clean code and responsive websites
+for businesses and personal brands.
+</p>
+
+<div class="skills">
+
+<div class="skill">
+<h4>HTML</h4>
+</div>
+
+<div class="skill">
+<h4>CSS</h4>
+</div>
+
+<div class="skill">
+<h4>JavaScript</h4>
+</div>
+
+<div class="skill">
+<h4>Responsive</h4>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section class="projects">
+
+<h2 class="title">My <span>Projects</span></h2>
+
+<div class="project-grid">
+
+<div class="project">
+
+<img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?q=80&w=1200&auto=format&fit=crop" alt="">
+
+<div class="project-content">
+
+<h3>E-Commerce</h3>
+
+<p>
+Modern online shop with clean UI and responsive layout.
+</p>
+
+<a href="https://mohammadjaafar99.github.io/Nova-store/">Live Demo →</a>
+
+</div>
+
+</div>
+
+<div class="project">
+
+<img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200&auto=format&fit=crop" alt="">
+
+<div class="project-content">
+
+<h3>Portfolio Website</h3>
+
+<p>
+Professional personal portfolio with smooth modern design.
+</p>
+
+<a href="https://mohammadjaafar99.github.io/ali-el-haj/">Live Demo →</a>
+
+</div>
+
+</div>
+
+<div class="project">
+
+<img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop" alt="">
+
+<div class="project-content">
+
+<h3>Gym Website</h3>
+
+<p>
+Powerful fitness website with dark futuristic design.
+</p>
+
+<a href="https://mohammadjaafar99.github.io/Titan-GYM/">Live Demo →</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact">
+
+<div class="contact-box">
+
+<div>
+
+<h2>Let's Work Together</h2>
+
+<p>
+Available for freelance projects and modern website designs.
+</p>
+
+</div>
+
+<div class="contact-info">
+
+<div>📞 +961 70 379 621</div>
+<div>📧 mjdev@gmail.com</div>
+<div>📍 Lebanon</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 MJ Portfolio — All Rights Reserved
+
+</footer>
+
+</body>
+</html>
